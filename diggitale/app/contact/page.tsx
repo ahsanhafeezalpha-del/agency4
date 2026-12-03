@@ -2,6 +2,7 @@ import React from "react";
 import { Nav } from "../../components/Nav";
 import { Footer } from "../../components/Footer";
 import { ContactForm } from "../../components/ContactForm";
+import { Reveal } from "../../components/Reveal";
 
 export default function Contact() {
   return (
@@ -19,31 +20,37 @@ export default function Contact() {
         </section>
 
         <section className="section">
-          <div className="container">
-            <div className="contact-grid">
-              <div>
-                <div className="contact-item" style={{ marginBottom: 40 }}>
-                  <div className="eyebrow">Email</div>
-                  <p className="contact-item__value">
-                    <a href="mailto:Info@digggitale.com" style={{ color: "inherit" }}>Info@digggitale.com</a>
-                  </p>
+          <Reveal>
+            <div className="container">
+              <div className="contact-grid">
+                <div>
+                  <div className="contact-item" style={{ marginBottom: 40 }}>
+                    <div className="eyebrow">Email</div>
+                    <p className="contact-item__value">
+                      <a href="mailto:Info@digggitale.com" style={{ color: "inherit" }}>
+                        Info@digggitale.com
+                      </a>
+                    </p>
+                  </div>
+                  <div className="contact-item" style={{ marginBottom: 40 }}>
+                    <div className="eyebrow">Sales / Pricing</div>
+                    <p className="contact-item__value">
+                      <a href="mailto:Sale@digitalw.com" style={{ color: "inherit" }}>
+                        Sale@digitalw.com
+                      </a>
+                    </p>
+                  </div>
+                  <div className="contact-item">
+                    <div className="eyebrow">Phone</div>
+                    <p className="contact-item__value">+923072793796</p>
+                  </div>
                 </div>
-                <div className="contact-item" style={{ marginBottom: 40 }}>
-                  <div className="eyebrow">Sales / Pricing</div>
-                  <p className="contact-item__value">
-                    <a href="mailto:Sale@digitalw.com" style={{ color: "inherit" }}>Sale@digitalw.com</a>
-                  </p>
+                <div>
+                  <ContactForm />
                 </div>
-                <div className="contact-item">
-                  <div className="eyebrow">Phone</div>
-                  <p className="contact-item__value">+923072793796</p>
-                </div>
-              </div>
-              <div>
-                <ContactForm />
               </div>
             </div>
-          </div>
+          </Reveal>
         </section>
       </main>
       <Footer />

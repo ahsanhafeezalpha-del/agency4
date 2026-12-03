@@ -8,6 +8,27 @@ import { Reveal } from "../components/Reveal";
 import { getAllCategoriesWithProjects, PROJECTS } from "../lib/projects";
 import { SERVICES } from "../lib/services";
 
+const TESTIMONIALS = [
+  {
+    quote:
+      "Diggitale turned our rough concept into a polished product that our users actually love. The attention to detail was unreal.",
+    name: "Sarah Malik",
+    role: "Founder, Fitnessecenter",
+  },
+  {
+    quote:
+      "From design to launch, the team moved fast without cutting corners. Our new platform feels premium and performs beautifully.",
+    name: "Omar Khan",
+    role: "CEO, Real Estate Platform",
+  },
+  {
+    quote:
+      "They didn't just build what we asked for — they challenged our thinking and delivered something far better.",
+    name: "Ayesha R.",
+    role: "Product Lead, MobileHub",
+  },
+];
+
 export default function Home() {
   const categories = getAllCategoriesWithProjects().filter((c) => c.projects.length > 0);
   const featured = PROJECTS.filter((p) => p.featured);
@@ -19,37 +40,39 @@ export default function Home() {
         {/* ---------- HERO ---------- */}
         <section className="hero">
           <div className="container">
-            <span className="eyebrow">DIGITAL PRODUCT STUDIO</span>
-            <h1 className="hero__title">
-              We build software that helps your business <span className="script">grow</span>
-            </h1>
-            <p className="hero__lede">
-              Diggitale designs and develops premium web, mobile and e-commerce software — paired
-              with SEO, creative, social media, Google Ads and UI/UX that turns attention into
-              revenue.
-            </p>
-            <div className="hero__actions">
-              <Button href="/contact" variant="black">
-                Start your project
-              </Button>
-              <Button href="/portfolio" variant="outline">
-                Explore our work
-              </Button>
-            </div>
-            <div className="hero__stats">
-              <div>
-                <div className="stat__value">50+</div>
-                <div className="stat__label">Projects shipped</div>
+            <Reveal>
+              <span className="eyebrow">DIGITAL PRODUCT STUDIO</span>
+              <h1 className="hero__title">
+                We build software that helps your business <span className="script">grow</span>
+              </h1>
+              <p className="hero__lede">
+                Diggitale designs and develops premium web, mobile and e-commerce software — paired
+                with SEO, creative, social media, Google Ads and UI/UX that turns attention into
+                revenue.
+              </p>
+              <div className="hero__actions">
+                <Button href="/contact" variant="black">
+                  Start your project
+                </Button>
+                <Button href="/portfolio" variant="outline">
+                  Explore our work
+                </Button>
               </div>
-              <div>
-                <div className="stat__value">12</div>
-                <div className="stat__label">Industries served</div>
+              <div className="hero__stats">
+                <div>
+                  <div className="stat__value">50+</div>
+                  <div className="stat__label">Projects shipped</div>
+                </div>
+                <div>
+                  <div className="stat__value">12</div>
+                  <div className="stat__label">Industries served</div>
+                </div>
+                <div>
+                  <div className="stat__value">98%</div>
+                  <div className="stat__label">Client retention</div>
+                </div>
               </div>
-              <div>
-                <div className="stat__value">98%</div>
-                <div className="stat__label">Client retention</div>
-              </div>
-            </div>
+            </Reveal>
           </div>
         </section>
 
@@ -59,6 +82,10 @@ export default function Home() {
             <div className="container">
               <span className="eyebrow">What we do</span>
               <h2 className="display-lg">Full-stack capability, one senior team</h2>
+              <p className="lede lede--light" style={{ marginBottom: "60rem" }}>
+                From strategy and design to engineering and growth — we handle every layer of your
+                digital product.
+              </p>
               <div className="services-grid">
                 {SERVICES.map((s) => (
                   <div className="service-card" key={s.slug}>
@@ -77,6 +104,10 @@ export default function Home() {
             <div className="container">
               <span className="eyebrow">Selected industries</span>
               <h2 className="display-lg">Work across industries that move markets</h2>
+              <p className="lede" style={{ marginBottom: "60rem" }}>
+                We bring deep domain experience across fitness, food, real estate, commerce,
+                education, AI, entertainment, healthcare and gaming.
+              </p>
               <div className="categories-grid">
                 {categories.map((c) => (
                   <Link key={c.slug} className="category-card" href={`/portfolio/${c.slug}`}>
@@ -98,6 +129,9 @@ export default function Home() {
             <div className="container">
               <span className="eyebrow">Selected work</span>
               <h2 className="display-lg">Recent case studies</h2>
+              <p className="lede lede--light" style={{ marginBottom: "60rem" }}>
+                A snapshot of the products we&apos;ve designed, built and launched for ambitious teams.
+              </p>
               <div className="work-grid">
                 {featured.map((p) => (
                   <ProjectCard
@@ -111,6 +145,11 @@ export default function Home() {
                   />
                 ))}
               </div>
+              <div className="hero__actions" style={{ marginTop: "60rem" }}>
+                <Button href="/portfolio" variant="white">
+                  View all projects
+                </Button>
+              </div>
             </div>
           </Reveal>
         </section>
@@ -121,6 +160,10 @@ export default function Home() {
             <div className="container">
               <span className="eyebrow">How we work</span>
               <h2 className="display-lg">A process built for momentum</h2>
+              <p className="lede" style={{ marginBottom: "60rem" }}>
+                A clear, collaborative process that keeps you in the loop and your product moving
+                forward.
+              </p>
               <div className="process-grid">
                 <div className="process-step">
                   <div className="process-step__num">01</div>
@@ -150,6 +193,25 @@ export default function Home() {
                     Ship, measure, optimise — with SEO, creative and paid growth behind it.
                   </p>
                 </div>
+              </div>
+            </div>
+          </Reveal>
+        </section>
+
+        {/* ---------- TESTIMONIALS ---------- */}
+        <section className="section section--dark">
+          <Reveal>
+            <div className="container">
+              <span className="eyebrow">Client voices</span>
+              <h2 className="display-lg">Trusted by teams who care about craft</h2>
+              <div className="testimonials-grid">
+                {TESTIMONIALS.map((t) => (
+                  <div className="testimonial-card" key={t.name}>
+                    <p className="testimonial-card__quote">&ldquo;{t.quote}&rdquo;</p>
+                    <div className="testimonial-card__name">{t.name}</div>
+                    <div className="testimonial-card__role">{t.role}</div>
+                  </div>
+                ))}
               </div>
             </div>
           </Reveal>

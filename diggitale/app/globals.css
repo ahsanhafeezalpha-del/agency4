@@ -430,9 +430,14 @@ body[data-preloader-active="true"] { overflow: hidden; }
 .process-step__text { font-family: var(--t-body-font-family); font-size: var(--t-body-font-size); font-weight: 400; letter-spacing: 0; line-height: 1.5; color: var(--c-dark-blue); }
 
 /* ---------- Motion ---------- */
+/* ---------- Scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(40rem); transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1); will-change: opacity, transform; }
+.reveal--visible { opacity: 1; transform: translateY(0); }
+
 @media (prefers-reduced-motion: reduce) {
   .btn { transition: none; }
   .btn__labelTrack { transition: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
 }
 
 .contact-item a { color: var(--c-white); text-decoration: underline; text-underline-offset: 0.18em; }
